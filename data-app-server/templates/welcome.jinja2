@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html>
+
+<style>
+    body {
+        background-color: #111;
+        color: #eee;
+        max-width: 1000px;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .nowrap {
+        text-wrap-mode: nowrap;
+    }
+
+    .small {
+        font-size: 8pt;
+    }
+
+    td,
+    th {
+        padding: 4px;
+    }
+</style>
+
+<body>
+    <h1>Welcome</h1>
+
+    <a href="/reload">Reload</a>
+
+    <pre>Hostname: {{hostname}}</pre>
+    <pre>{{cfg_str}}</pre>
+
+    <h2>Active data</h2>
+        {%if data_dir %}
+            {{data_dir.path}}
+        {%else%}
+            None selected
+        {%endif%}
+
+    <h2>Available data</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="text-left">name</th>
+                <th class="text-right">size</th>
+                <th class="text-right">modified</th>
+                <th class="text-right">files</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+        {%for folder in data_folders%}
+        <tr>
+            <td>{{folder.path.name}}</td>
+            <td class="text-right nowrap">{{"%.0f KiB" % (folder.size_bytes/1024)}}</td>
+            <td class="text-right nowrap">{{folder.mtime}}</td>
+            <td class="small text-right">{%for f in folder.files%} {{f.name}} {%endfor%}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+
+</html>
