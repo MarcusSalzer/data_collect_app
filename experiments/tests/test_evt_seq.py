@@ -5,12 +5,12 @@ sys.path.append(".")
 from src.evt_seq import util as evt_seq
 
 
-def test_empty():
+def test_empty() -> None:
     seqs = evt_seq.extract_sequences([], verbose=False)
     assert seqs == []
 
 
-def test_simple_uniform():
+def test_simple_uniform() -> None:
     N = 5
     t = datetime.now()
     L = timedelta(minutes=10)

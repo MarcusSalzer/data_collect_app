@@ -1,8 +1,8 @@
+import tomllib
 from pathlib import Path
 from typing import Any, Literal
 
 import polars as pl
-import tomllib
 from pydantic import BaseModel, ConfigDict
 
 

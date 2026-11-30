@@ -12,5 +12,7 @@ data_config.toml
 media/
 
 
-# random cache 
+# random cache
 .ruff_cache
+
+*.egg-info

@@ -1,44 +1,84 @@
+"""Main entry point to run the server."""
+
 import socket
 from pathlib import Path
 
+import polars as pl
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse
+from polars import DataFrame
+from polars.exceptions import ComputeError
 
+from data_app_server.datamodels.app_config import AppConfig
 from data_app_server.datamodels.app_state import AppState
+from data_app_server.datamodels.data_variant import DataVariant
 from data_app_server.datamodels.folder_info import FolderInfo
-from data_app_server.io.load import get_active_data_folder, load_app_cfg, load_jinja
+from data_app_server.io.load import (
+    get_active_data_folder,
+    load_app_cfg,
+    load_dataframe,
+    load_jinja,
+)
+from data_app_server.plotting.pygal_plot import events_per_month
+from data_app_server.response_util import preview_dataframe
 
 TEMPLATE_DIR = Path("templates")
 
+
+def _get_datadir(config: AppConfig) -> FolderInfo:
+    try:
+        data_folders = [
+            FolderInfo.load(d, config.data_globs)
+            for d in sorted(config.data_root.iterdir())
+        ]
+    except FileNotFoundError as err:
+        raise HTTPException(404, detail=str(err)) from err
+    return get_active_data_folder(data_folders)
+
+
 # CONSTANT STATE
 app = FastAPI()
-state = AppState(config=load_app_cfg())
+config = load_app_cfg()
+state = AppState(
+    config,
+    data_dir=_get_datadir(config),
+)
 
 
 def _load():
     state.config = load_app_cfg()
-    try:
-        data_folders = [
-            FolderInfo.load(d, state.config.data_globs)
-            for d in sorted(state.config.data_root.iterdir())
-        ]
-    except FileNotFoundError as err:
-        raise HTTPException(404, detail=str(err))
-    state.data_dir = get_active_data_folder(data_folders)
+    state.data_dir = _get_datadir(state.config)
 
 
 _load()
 
 
-@app.get("/reload", response_class=RedirectResponse)
-def reload():
+def _load_dataframe_safe(path: Path | None, variant: DataVariant) -> DataFrame:
+    if path is None:
+        raise HTTPException(404, "No file")
+    if not path.exists():
+        raise HTTPException(404, "File not found")
+
+    try:
+        df = load_dataframe(path, variant)
+    except ComputeError as err:
+        raise HTTPException(500, f"Cannot load file: {path}: {err}") from err
+
+    if df is None:
+        raise HTTPException(500, f"Cannot load file: {path}")
+    return df
+
+
+@app.get("/reload")
+def reload() -> RedirectResponse:
+    """Route for reloading server configuration."""
     _load()
     return RedirectResponse("/")
 
 
 @app.get("/", response_class=HTMLResponse)
-def welcome():
-    templ_welcome = load_jinja(TEMPLATE_DIR / "welcome.jinja2")
+def welcome() -> str:
+    templ_welcome = load_jinja(TEMPLATE_DIR / "welcome.jinja.html")
 
     hostname = socket.gethostname()
     try:
@@ -62,9 +102,75 @@ def read_item(item_id: int, q: str | None = None):
     return {"item_id": item_id, "q": q}
 
 
-def main() -> None:
+@app.get("/locations", response_class=HTMLResponse)
+def locations_index() -> str:
+    """Show index of locations."""
+    templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
+    variant = DataVariant.LOCATION
 
-    _load()
+    df = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+    return templ_df_overview.render(
+        **preview_dataframe(df),
+        title="Locations",
+    )
 
-    print("Hello from data-app-server!")
-    print(state)
+
+@app.get("/events", response_class=HTMLResponse)
+def events_index() -> str:
+    """Show index of events."""
+    templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
+    variant = DataVariant.EVT
+    df = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+
+    per_month = (
+        df.sort("start_utc")
+        .group_by_dynamic("start_utc", every="1mo")
+        .agg(pl.len().alias("n"))
+    )
+
+    return templ_df_overview.render(
+        **preview_dataframe(df),
+        title="Events",
+        charts=[
+            events_per_month(per_month),
+        ],
+    )
+
+
+@app.get("/event-types", response_class=HTMLResponse)
+def eventtypes_index() -> str:
+    """Show index of events."""
+    templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
+    variant = DataVariant.EVTTYPE
+    df = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+
+    return templ_df_overview.render(
+        **preview_dataframe(df),
+        title="Event types",
+    )
+
+
+@app.get("/event-cats", response_class=HTMLResponse)
+def eventcats_index() -> str:
+    """Show index of events."""
+    templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
+    variant = DataVariant.EVTCAT
+    df = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+
+    return templ_df_overview.render(
+        **preview_dataframe(df),
+        title="Event categories",
+    )
+
+
+@app.get("/enums", response_class=HTMLResponse)
+def eventcats_index() -> str:
+    """Show index of events."""
+    templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
+    variant = DataVariant.ENUM
+    df = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+
+    return templ_df_overview.render(
+        **preview_dataframe(df),
+        title="Event categories",
+    )

@@ -7,7 +7,7 @@ sys.path.append(".")
 from scripts import tz_fix
 
 
-def test_tz_fix_small():
+def test_tz_fix_small() -> None:
     df = pl.DataFrame(
         [
             {"name": "summer", "start": datetime.fromisoformat("2025-06-13T15:34:20")},

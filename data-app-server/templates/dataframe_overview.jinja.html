@@ -1,0 +1,66 @@
+<html>
+
+<style>
+    body {
+        background-color: #111;
+        color: #eee;
+        max-width: 1000px;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .nowrap {
+        text-wrap-mode: nowrap;
+    }
+
+    .small {
+        font-size: 8pt;
+    }
+
+    td,
+    th {
+        padding: 4px;
+    }
+
+    .row-mid {
+        height: 300px;
+        display: flex;
+    }
+
+    .row-mid>* {
+        margin: 1em;
+        height: 100%;
+    }
+</style>
+
+<body>
+    <h1>{{title}}</h1>
+
+    <a href="/">Home</a>
+
+    {%if charts%}
+    <h2>Charts</h2>
+    <div class="row-mid">
+        {%for chart in charts%}
+        {{chart}}
+        {%endfor%}
+    </div>
+    {%endif%}
+
+    <h2>Summary</h2>
+    <pre>{{summary}}</pre>
+
+    <h2>Dataframe</h2>
+    <pre>{{df}}</pre>
+
+
+
+</body>
+
+</html>

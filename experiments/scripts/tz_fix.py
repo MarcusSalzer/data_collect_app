@@ -1,9 +1,9 @@
+import re
 from io import StringIO
 from pathlib import Path
 
 import polars as pl
 import polars.selectors as cs
-import regex as re
 
 
 def tz_local_to_utc(df: pl.DataFrame, tz="Europe/Stockholm", cols=("start", "end")):

@@ -9,4 +9,4 @@ class AppState:
     """Holds runtime state."""
 
     config: AppConfig
-    data_dir: FolderInfo | None = None
+    data_dir: FolderInfo
