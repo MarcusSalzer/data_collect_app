@@ -1,10 +1,10 @@
 """Learn event representations from daily cooccurence."""
 
-from data_app_server.cli.cfg import CliConfig
-from data_app_server.data_process.df_aggregate import agg_duration_per_day
-from data_app_server.data_process.df_exprs import expr_evt_date, expr_evt_duration
-from data_app_server.io.load import load_evts_df
-from data_app_server.ml.skl_pipeline import make_dim_red_pipe
+from da_server.cli.cfg import CliConfig
+from da_server.data_process.df_aggregate import agg_duration_per_day
+from da_server.data_process.df_exprs import expr_evt_date, expr_evt_duration
+from da_server.io.load import load_evts_df
+from da_server.ml.skl_pipeline import make_dim_red_pipe
 
 
 def _main() -> None:

@@ -1,7 +1,7 @@
 import attrs
 
-from data_app_server.datamodels.app_config import AppConfig
-from data_app_server.datamodels.folder_info import FolderInfo
+from da_server.datamodels.app_config import AppConfig
+from da_server.datamodels.folder_info import FolderInfo
 
 
 @attrs.define

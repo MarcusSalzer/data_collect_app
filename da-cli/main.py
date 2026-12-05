@@ -3,10 +3,10 @@
 import logging
 import sys
 
-from data_app_server.cli.cfg import CliConfig
-from data_app_server.datamodels.folder_info import FolderInfo
-from data_app_server.io.log_util import init_file_logger
-from data_app_server.repl.repl_shell import ReplAppShell
+from da_server.cli.cfg import CliConfig
+from da_server.datamodels.folder_info import FolderInfo
+from da_server.io.log_util import init_file_logger
+from da_server.repl.repl_shell import ReplAppShell
 
 if __name__ == "__main__":
     # before start we need config, logger and DB

@@ -2,9 +2,11 @@ import random
 import string
 from cmd import Cmd
 
-from data_app_server.cli.cfg import CliConfig
-from data_app_server.datamodels.folder_info import FolderInfo
-from data_app_server.repl.repl_util import complete_options
+from da_server.cli.cfg import CliConfig
+from da_server.data_query import DataQuery
+from da_server.datamodels.folder_info import FolderInfo
+from da_server.io.load import load_evts_df
+from da_server.repl.repl_util import complete_options
 
 
 class ReplAppShell(Cmd):
@@ -17,6 +19,8 @@ class ReplAppShell(Cmd):
         super().__init__(completekey="tab", stdin=None, stdout=None)
         self.config = config
         self.data_dir = data_dir
+
+        self.data = {"evts": load_evts_df(data_dir.path / "events_all.csv")}
 
     def do_exit(self, arg) -> bool:
         """Exit the shell"""
@@ -52,6 +56,21 @@ class ReplAppShell(Cmd):
             print(self.config)
         else:
             self.do_help("config")
+
+    def do_data(self, arg: str):
+        """Show available data. Usage: ..."""
+
+        for name, df in self.data.items():
+            print(f"{name:.<20} {df.shape}\n  {', '.join(df.columns)}")
+
+    def do_q(self, arg: str):
+        """Query. Usage: ..."""
+
+        q = DataQuery.parse(arg)
+        print(q)
+        res = q.execute(self.data)
+
+        print(res)
 
     def help_config(self):
         print("View app config")

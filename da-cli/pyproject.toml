@@ -11,6 +11,7 @@ da-server = { path = "../da-server", editable = true }
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
     "ty>=1.2.0",
 ]

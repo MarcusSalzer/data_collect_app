@@ -5,9 +5,9 @@ from pathlib import Path
 
 import attrs
 
-from data_app_server.datamodels.data_file_info import DataFileInfo
-from data_app_server.datamodels.data_variant import DataVariant
-from data_app_server.io.path_util import glob_multi
+from da_server.datamodels.data_file_info import DataFileInfo
+from da_server.datamodels.data_variant import DataVariant
+from da_server.io.path_util import glob_multi
 
 
 @attrs.define

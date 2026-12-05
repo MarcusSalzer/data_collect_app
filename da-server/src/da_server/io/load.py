@@ -5,10 +5,10 @@ from pathlib import Path
 import polars as pl
 from jinja2 import Template
 
-from data_app_server.datamodels.app_config import AppConfig
-from data_app_server.datamodels.data_variant import DataVariant
-from data_app_server.datamodels.folder_info import FolderInfo
-from data_app_server.datamodels.pl_schemas import (
+from da_server.datamodels.app_config import AppConfig
+from da_server.datamodels.data_variant import DataVariant
+from da_server.datamodels.folder_info import FolderInfo
+from da_server.datamodels.pl_schemas import (
     SCHEMA_ENUMS,
     SCHEMA_EVTCATS,
     SCHEMA_EVTS,

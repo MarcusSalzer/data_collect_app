@@ -6,7 +6,7 @@ from typing import Literal
 
 import polars as pl
 
-from data_app_server.data_process.polars_util import require_cols
+from da_server.data_process.polars_util import require_cols
 
 
 # TODO Optimize

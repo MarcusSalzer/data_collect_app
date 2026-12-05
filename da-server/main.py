@@ -11,19 +11,19 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from polars import DataFrame, col
 from polars.exceptions import ComputeError
 
-from data_app_server.datamodels.app_config import AppConfig
-from data_app_server.datamodels.app_state import AppState
-from data_app_server.datamodels.calendar import CalDaySummary
-from data_app_server.datamodels.data_variant import DataVariant
-from data_app_server.datamodels.folder_info import FolderInfo
-from data_app_server.io.load import (
+from da_server.datamodels.app_config import AppConfig
+from da_server.datamodels.app_state import AppState
+from da_server.datamodels.calendar import CalDaySummary
+from da_server.datamodels.data_variant import DataVariant
+from da_server.datamodels.folder_info import FolderInfo
+from da_server.io.load import (
     get_active_data_folder,
     load_app_cfg,
     load_dataframe,
     load_jinja,
 )
-from data_app_server.plotting.pygal_plot import events_per_month, simple_pie
-from data_app_server.response_util import preview_dataframe
+from da_server.plotting.pygal_plot import events_per_month, simple_pie
+from da_server.response_util import preview_dataframe
 
 TEMPLATE_DIR = Path("templates")
 
