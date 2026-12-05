@@ -11,6 +11,7 @@ SCHEMA_EVTS = pl.Schema(
         "start_offset_s": pl.Int32,
         "end_utc": pl.Datetime(time_zone="utc"),
         "end_offset_s": pl.Int32,
+        # Optional location id
         "location_id": pl.Int64,
     },
 )

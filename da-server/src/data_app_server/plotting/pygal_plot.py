@@ -41,3 +41,15 @@ def events_per_month(df: DataFrame) -> str:
     chart.x_labels = df["start_utc"].dt.strftime("%Y-%m").to_list()
     chart.add("", df["n"])
     return chart.render(is_unicode=True)
+
+
+def simple_pie(counts: dict[str, int]) -> str:
+    """Make a simple pie chart."""
+    chart = pygal.Pie(
+        style=DarkStyle(),
+        height=200,
+        width=500,
+    )
+    for k, v in counts.items():
+        chart.add(k, v)
+    return chart.render(is_unicode=True)

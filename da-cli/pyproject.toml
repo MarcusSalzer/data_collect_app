@@ -1,0 +1,16 @@
+[project]
+name = "da-cli"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["da-server"]
+
+[tool.uv.sources]
+da-server = { path = "../da-server", editable = true }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=1.2.0",
+]

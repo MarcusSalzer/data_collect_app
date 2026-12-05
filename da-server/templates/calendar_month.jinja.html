@@ -1,0 +1,58 @@
+<html>
+
+<style>
+    body {
+        background-color: #111;
+        color: #eee;
+        max-width: 1000px;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .nowrap {
+        text-wrap-mode: nowrap;
+    }
+
+    .small {
+        font-size: 8pt;
+    }
+
+    td,
+    th {
+        padding: 4px;
+    }
+</style>
+
+<body>
+    <h1>{{month}} {{year}}</h1>
+    <table>
+        <tr>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+            <th>Sun</th>
+        </tr>
+
+        {%for w in weeks%}
+        <tr>
+
+            {%for d in w%}
+            <td>{{d.day}}</td>
+            {%endfor%}
+        </tr>
+        {%endfor%}
+
+    </table>
+
+</body>
+
+</html>

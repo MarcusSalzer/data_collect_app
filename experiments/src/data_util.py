@@ -34,12 +34,6 @@ def load_data(conf: DataConfig, verbosity: Literal[0, 1, 2] = 1):
         if verbosity >= 1:
             print(f"[ignore_types] removed {count_pre - len(df)} records")
 
-    # add useful columns
-    df = df.with_columns(
-        duration=pl.col("end_utc") - pl.col("start_utc"),
-        date=pl.col("start_utc").dt.date(),
-    )
-
     # all event types, sorted by frequency
     evt_type_counts = unique_counts(df, "type_name")
 

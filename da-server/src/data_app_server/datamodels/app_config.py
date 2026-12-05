@@ -5,6 +5,8 @@ import attrs
 
 @attrs.define
 class AppConfig:
+    """Config for web app backend."""
+
     # Where to look for data
     data_root: Path = attrs.field(converter=lambda s: Path(s).expanduser())
     data_globs: tuple[str, ...]

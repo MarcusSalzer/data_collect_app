@@ -1,4 +1,5 @@
 import tomllib
+import warnings
 from pathlib import Path
 
 import polars as pl
@@ -16,7 +17,7 @@ from data_app_server.datamodels.pl_schemas import (
 )
 
 
-def load_app_cfg(filepath: str | Path = "./server.toml") -> AppConfig:
+def load_app_cfg(filepath: str | Path = "./cfg_server.toml") -> AppConfig:
     """Load the configuration."""
     raw = tomllib.loads(Path(filepath).read_text())
 
@@ -40,9 +41,11 @@ def load_locations_df(path: Path) -> pl.DataFrame:
     return pl.read_csv(path, schema=SCHEMA_LOCATIONS)
 
 
-def load_evts_df(path: Path) -> pl.DataFrame:
+def load_evts_df(path: Path, max_count: int | None = None) -> pl.DataFrame:
     """Load the events from CSV."""
-    return pl.read_csv(path, schema=SCHEMA_EVTS)
+    if max_count is not None:
+        warnings.warn("max_evts is set", stacklevel=2)
+    return pl.read_csv(path, schema=SCHEMA_EVTS, n_rows=max_count)
 
 
 def load_dataframe(path: Path, variant: DataVariant) -> pl.DataFrame | None:

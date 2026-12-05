@@ -1,0 +1,48 @@
+<html>
+
+<style>
+    body {
+        background-color: #111;
+        color: #eee;
+        max-width: 1000px;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    .nowrap {
+        text-wrap-mode: nowrap;
+    }
+
+    .small {
+        font-size: 8pt;
+    }
+
+    td,
+    th {
+        padding: 4px;
+    }
+</style>
+
+<body>
+    <a href="/">Home</a>
+    <h1>Event type {{type_name}}</h1>
+
+    <pre>{{df}}</pre>
+
+    {%if charts%}
+    <h2>Charts</h2>
+    <div class="row-mid">
+        {%for chart in charts%}
+        {{chart}}
+        {%endfor%}
+    </div>
+    {%endif%}
+</body>
+
+</html>

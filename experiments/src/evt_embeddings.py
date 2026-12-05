@@ -14,58 +14,6 @@ from sklearn.pipeline import FunctionTransformer, Pipeline
 from sklearn.preprocessing import StandardScaler
 
 
-def make_embedding_pipe(
-    input_transfrom: Literal["std", "tfidf", "tfidf+std"] | str,
-    reduction: str | None,
-    transp_between: bool = False,
-    norm_out: Literal["std"] | None = None,
-    ncomp: int = 3,
-):
-    """Build a pipeline for dimensionality reduction."""
-
-    steps: list[tuple[str, Any]] = []
-
-    if input_transfrom == "std":
-        steps.append(("normalize", StandardScaler()))
-    elif input_transfrom.startswith("tfidf"):
-        steps.append(("tfidf", TfidfTransformer()))
-        steps.append(
-            (
-                "todense",
-                FunctionTransformer(lambda x: np.array(x.todense())),
-            )
-        )
-        if input_transfrom == "tfidf+std":
-            steps.append(("normalize", StandardScaler()))
-    else:
-        raise ValueError("unknown input transform")
-
-    # --- optionally transpose ---
-    if transp_between:
-        steps.append(("transpose", FunctionTransformer(lambda x: x.T)))
-
-    # --- dimensionality reduction ---
-
-    if reduction == "pca":
-        steps.append(("pca", PCA(ncomp)))
-    elif reduction == "umap":
-        steps.append(("umap", umap.UMAP(n_neighbors=4, n_components=ncomp)))
-    elif reduction == "isomap":
-        steps.append(("isomap", manifold.Isomap(n_components=ncomp)))
-    elif reduction == "tsne":
-        steps.append(("tsne", manifold.TSNE(n_components=ncomp)))
-    elif reduction == "lle":
-        steps.append(("tsne", manifold.LocallyLinearEmbedding(n_components=ncomp)))
-    elif reduction is not None:
-        raise ValueError("unknown reduction")
-
-    # --- optionally normalize output ---
-    if norm_out == "std":
-        steps.append(("norm_out", StandardScaler()))
-
-    return Pipeline(steps)
-
-
 def compare_embs(
     a: NDArray[np.floating],
     b: NDArray[np.floating],

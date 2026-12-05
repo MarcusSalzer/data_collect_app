@@ -1,16 +1,19 @@
 """Main entry point to run the server."""
 
 import socket
+from calendar import monthrange
+from datetime import UTC, datetime
 from pathlib import Path
 
 import polars as pl
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import HTMLResponse, RedirectResponse
-from polars import DataFrame
+from polars import DataFrame, col
 from polars.exceptions import ComputeError
 
 from data_app_server.datamodels.app_config import AppConfig
 from data_app_server.datamodels.app_state import AppState
+from data_app_server.datamodels.calendar import CalDaySummary
 from data_app_server.datamodels.data_variant import DataVariant
 from data_app_server.datamodels.folder_info import FolderInfo
 from data_app_server.io.load import (
@@ -19,7 +22,7 @@ from data_app_server.io.load import (
     load_dataframe,
     load_jinja,
 )
-from data_app_server.plotting.pygal_plot import events_per_month
+from data_app_server.plotting.pygal_plot import events_per_month, simple_pie
 from data_app_server.response_util import preview_dataframe
 
 TEMPLATE_DIR = Path("templates")
@@ -87,7 +90,7 @@ def welcome() -> str:
             for d in sorted(state.config.data_root.iterdir())
         ]
     except FileNotFoundError as err:
-        raise HTTPException(404, detail=str(err))
+        raise HTTPException(404, detail=str(err)) from err
 
     return templ_welcome.render(
         hostname=hostname,
@@ -142,11 +145,66 @@ def eventtypes_index() -> str:
     """Show index of events."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
     variant = DataVariant.EVTTYPE
-    df = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+
+    df_evt = _load_dataframe_safe(
+        state.data_dir.get_datafile(DataVariant.EVT),
+        DataVariant.EVT,
+    )
+
+    df_types = _load_dataframe_safe(state.data_dir.get_datafile(variant), variant)
+    name_idx = dict(df_types.select("id", "name").iter_rows())
+
+    top_k = 7
+    counts_df = (
+        df_evt.group_by("type_id").agg(pl.len().alias("n")).sort("n", descending=True)
+    )
+
+    remain = int(counts_df["n"][top_k:].sum())
+
+    counts_map = {name_idx[i]: n for i, n in counts_df[:top_k].iter_rows()}
 
     return templ_df_overview.render(
-        **preview_dataframe(df),
+        **preview_dataframe(df_types),
         title="Event types",
+        charts=[simple_pie(counts_map | {"other": remain})],
+    )
+
+
+@app.get("/event-type/{typ}", response_class=HTMLResponse)
+def eventtype_show(typ: str) -> str:
+    """Show data for a single event type."""
+    df_types = _load_dataframe_safe(
+        state.data_dir.get_datafile(DataVariant.EVTTYPE),
+        DataVariant.EVTTYPE,
+    )
+    name_idx = dict(df_types.select("id", "name").iter_rows())
+
+    idx_to_name = {v: k for k, v in name_idx.items()}
+
+    type_idx = idx_to_name.get(typ)
+    if type_idx is None:
+        raise HTTPException(404, "unknown event type")
+
+    # load and filter events
+    df_evts = _load_dataframe_safe(
+        state.data_dir.get_datafile(DataVariant.EVT),
+        DataVariant.EVT,
+    ).filter(col("type_id") == type_idx)
+
+    templ = load_jinja(TEMPLATE_DIR / "event_type.jinja.html")
+
+    per_month = (
+        df_evts.sort("start_utc")
+        .group_by_dynamic("start_utc", every="1mo")
+        .agg(pl.len().alias("n"))
+    )
+
+    return templ.render(
+        type_name=typ,
+        df=df_evts,
+        charts=[
+            events_per_month(per_month),
+        ],
     )
 
 
@@ -164,7 +222,7 @@ def eventcats_index() -> str:
 
 
 @app.get("/enums", response_class=HTMLResponse)
-def eventcats_index() -> str:
+def enums_index() -> str:
     """Show index of events."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
     variant = DataVariant.ENUM
@@ -172,5 +230,33 @@ def eventcats_index() -> str:
 
     return templ_df_overview.render(
         **preview_dataframe(df),
-        title="Event categories",
+        title="Enums",
     )
+
+
+@app.get("/calendar")
+def calendar_now() -> RedirectResponse:
+    """Go to the current calendar month."""
+    dt = datetime.now(UTC)
+
+    return RedirectResponse(
+        url=f"/calendar/{dt.year}/{dt.month}",
+        status_code=status.HTTP_302_FOUND,
+    )
+
+
+@app.get("/calendar/{y}/{m}", response_class=HTMLResponse)
+def calendar_month(y: int, m: int) -> str:
+    """Show index of events."""
+    month_name = datetime(y, m, 1, tzinfo=UTC).strftime("%B")
+
+    day_start, n_days = monthrange(y, m)
+    n_weeks = 5
+    weeks = [
+        [CalDaySummary((7 * w + d - day_start) % n_days + 1) for d in range(7)]
+        for w in range(n_weeks)
+    ]
+
+    templ = load_jinja(TEMPLATE_DIR / "calendar_month.jinja.html")
+
+    return templ.render(year=y, month=month_name, weeks=weeks)
