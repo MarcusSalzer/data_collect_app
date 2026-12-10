@@ -1,2 +1,3 @@
 data_dir = "~/Documents/data_mobile/2026-11-28T22-39-12Z"
-max_evts = 100000000
+data_globs = ["*.ndjson", "*.json", "*.csv"]
+max_items = 1000

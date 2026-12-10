@@ -68,29 +68,7 @@
     None selected
     {%endif%}
 
-    <h2>Available data</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th class="text-left">name</th>
-                <th class="text-right">size</th>
-                <th class="text-right">modified</th>
-                <th class="text-right">files</th>
-            </tr>
-        </thead>
-        <tbody>
-
-        </tbody>
-        {%for folder in data_folders%}
-        <tr>
-            <td>{{folder.path.name}}</td>
-            <td class="text-right nowrap">{{"%.0f KiB" % (folder.size_bytes/1024)}}</td>
-            <td class="text-right nowrap">{{folder.mtime}}</td>
-            <td class="small text-right"> {{folder.extension_counts}}</td>
-        </tr>
-        {%endfor%}
-    </table>
 </body>
 
 </html>

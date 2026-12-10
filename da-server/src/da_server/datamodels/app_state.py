@@ -9,4 +9,7 @@ class AppState:
     """Holds runtime state."""
 
     config: AppConfig
-    data_dir: FolderInfo
+
+    @property
+    def data_dir_info(self) -> FolderInfo:
+        return FolderInfo.load(self.config.data_dir, self.config.data_globs)

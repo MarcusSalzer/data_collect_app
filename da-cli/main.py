@@ -3,14 +3,14 @@
 import logging
 import sys
 
-from da_server.cli.cfg import CliConfig
+from da_server.datamodels.app_config import AppConfig
 from da_server.datamodels.folder_info import FolderInfo
 from da_server.io.log_util import init_file_logger
 from da_server.repl.repl_shell import ReplAppShell
 
 if __name__ == "__main__":
     # before start we need config, logger and DB
-    config = CliConfig.load()
+    config = AppConfig.load("./cfg_cli.toml")
     logger = init_file_logger(__name__, "repl.log", logging.DEBUG)
 
     shell = ReplAppShell(

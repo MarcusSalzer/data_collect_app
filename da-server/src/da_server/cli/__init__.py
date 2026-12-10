@@ -1,1 +1,0 @@
-"""Small thing for CLI."""

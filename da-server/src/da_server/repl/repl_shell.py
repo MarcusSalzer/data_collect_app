@@ -2,8 +2,10 @@ import random
 import string
 from cmd import Cmd
 
-from da_server.cli.cfg import CliConfig
+from polars.exceptions import ComputeError
+
 from da_server.data_query import DataQuery
+from da_server.datamodels.app_config import AppConfig
 from da_server.datamodels.folder_info import FolderInfo
 from da_server.io.load import load_evts_df
 from da_server.repl.repl_util import complete_options
@@ -15,12 +17,16 @@ class ReplAppShell(Cmd):
     intro = "Welcome to data-app REPL. Type help to list commands.\n"
     prompt = "data is cool> "
 
-    def __init__(self, config: CliConfig, data_dir: FolderInfo) -> None:
+    def __init__(self, config: AppConfig, data_dir: FolderInfo) -> None:
         super().__init__(completekey="tab", stdin=None, stdout=None)
         self.config = config
         self.data_dir = data_dir
 
-        self.data = {"evts": load_evts_df(data_dir.path / "events_all.csv")}
+        self.data = {
+            "evts": load_evts_df(
+                data_dir.path / "events_all.csv", max_count=self.config.max_items
+            )
+        }
 
     def do_exit(self, arg) -> bool:
         """Exit the shell"""
@@ -66,11 +72,13 @@ class ReplAppShell(Cmd):
     def do_q(self, arg: str):
         """Query. Usage: ..."""
 
-        q = DataQuery.parse(arg)
-        print(q)
-        res = q.execute(self.data)
-
-        print(res)
+        try:
+            q = DataQuery.parse(self.data, arg)
+            print(q)
+            res = q.execute()
+            print(res)
+        except (ValueError, TypeError, ComputeError) as err:
+            print(err)
 
     def help_config(self):
         print("View app config")
