@@ -1,5 +1,5 @@
 import 'package:data_app2/util/colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A simple widget to select a color from [ColorEngine.defaults].
 class ColorDefaultsPalette extends StatelessWidget {

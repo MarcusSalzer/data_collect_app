@@ -3,7 +3,7 @@ import 'package:data_app2/db_service.dart';
 import 'package:data_app2/screens/blob_field_create_screen.dart';
 import 'package:data_app2/view_models/blob_schema_edit_vm.dart';
 import 'package:data_app2/widgets/edit_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BlobSchemaEditScreen extends StatefulWidget {
   final BlobSchemaRec? existing;

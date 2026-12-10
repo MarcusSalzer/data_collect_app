@@ -6,7 +6,7 @@ import 'package:data_app2/screens/day_inmonth_screen.dart';
 import 'package:data_app2/view_models/month_vm.dart';
 import 'package:data_app2/widgets/events_summary.dart';
 import 'package:data_app2/widgets/segm_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 

@@ -8,7 +8,7 @@ import 'package:data_app2/evt_type_manager.dart';
 import 'package:data_app2/time_range_queries.dart';
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 class DayInmonthVm extends ChangeNotifier {

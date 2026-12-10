@@ -5,7 +5,7 @@ import 'package:data_app2/importv2.dart';
 import 'package:data_app2/raw_data_import_manager.dart';
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 enum ImportStatus { scanning, idle, preParsing, importing }

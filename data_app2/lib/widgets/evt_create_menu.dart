@@ -1,7 +1,7 @@
 import 'package:data_app2/app_state.dart';
 import 'package:data_app2/util/fmt.dart';
 import 'package:data_app2/view_models/evt_create_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class EvtCreateMenu extends StatelessWidget {

@@ -1,5 +1,5 @@
 import 'package:data_app2/view_models/generic_selection_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class SelectionActions<T> extends StatelessWidget {

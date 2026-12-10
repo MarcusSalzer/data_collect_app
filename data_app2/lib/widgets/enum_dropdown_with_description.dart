@@ -1,5 +1,5 @@
 import 'package:data_app2/screens/settings_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Container for a single setting
 class SettingContainer extends StatelessWidget {

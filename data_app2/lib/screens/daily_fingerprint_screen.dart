@@ -1,7 +1,7 @@
 import 'package:data_app2/daily_evt_summary_service.dart';
 import 'package:data_app2/data/daily_evt_summary.dart';
 import 'package:data_app2/util/fmt.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DailySummaryScreen extends StatelessWidget {
   final DailyEvtSummaryService summaryService;

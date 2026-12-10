@@ -1,6 +1,6 @@
 import 'package:data_app2/contracts/crud_repo.dart';
 import 'package:data_app2/contracts/data.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class EditVm<R extends Identifiable, D extends Draft<R>> extends ChangeNotifier {
   R? stored;

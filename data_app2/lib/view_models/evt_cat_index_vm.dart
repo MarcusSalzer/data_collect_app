@@ -2,7 +2,7 @@ import 'package:data_app2/data/evt_cat.dart';
 import 'package:data_app2/db_service.dart';
 import 'package:data_app2/repos/evt_cat_repo.dart';
 import 'package:data_app2/util/stats.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EvtCatIndexVm extends ChangeNotifier {
   EvtCatIndexVm(this._db);

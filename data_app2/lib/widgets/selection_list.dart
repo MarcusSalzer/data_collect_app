@@ -1,7 +1,7 @@
 import 'package:data_app2/contracts/data.dart';
 import 'package:data_app2/view_models/generic_selection_vm.dart';
 import 'package:data_app2/widgets/selection_search_box.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 Color defaultColor(_) => Colors.red;

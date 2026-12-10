@@ -13,7 +13,7 @@ import 'package:data_app2/util/extensions.dart';
 import 'package:data_app2/util/fmt.dart';
 import 'package:data_app2/widgets/confirm_dialog.dart';
 import 'package:data_app2/widgets/enum_dropdown_with_description.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';

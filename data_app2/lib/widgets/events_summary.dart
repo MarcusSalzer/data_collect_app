@@ -3,7 +3,7 @@
 import 'dart:math';
 import 'package:data_app2/data/today_summary_data.dart';
 import 'package:data_app2/util/fmt.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MultiBar extends StatelessWidget {
   final Iterable<int> sizes;

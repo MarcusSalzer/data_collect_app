@@ -1,7 +1,7 @@
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/stats.dart';
 import 'package:data_app2/util/text_search.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef TextOf<T> = String Function(T);
 typedef IdOf<T> = int? Function(T);

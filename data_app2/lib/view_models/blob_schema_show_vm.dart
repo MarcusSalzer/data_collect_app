@@ -1,6 +1,6 @@
 import 'package:data_app2/data/user_schema.dart';
 import 'package:data_app2/repos/blob_repos.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays a BlobSchema and data that belongs to it
 class BlobSchemaShowVm extends ChangeNotifier {

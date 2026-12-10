@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Vibe-coded excel-style grid. Almost works
 class FrozenGrid extends StatefulWidget {

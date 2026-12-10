@@ -4,7 +4,7 @@ import 'package:data_app2/screens/events/evt_detail_screen.dart';
 import 'package:data_app2/screens/evt_picker_screen.dart';
 import 'package:data_app2/view_models/blob_edit_vm.dart';
 import 'package:data_app2/widgets/edit_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class BlobEditScreen extends StatelessWidget {

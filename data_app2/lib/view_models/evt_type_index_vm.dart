@@ -3,7 +3,7 @@ import 'package:data_app2/data/evt_type.dart';
 import 'package:data_app2/db_service.dart';
 import 'package:data_app2/evt_type_manager.dart';
 import 'package:data_app2/util/stats.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EvtTypeIndexVm extends ChangeNotifier {
   final DBService _db;

@@ -6,7 +6,7 @@ import 'package:data_app2/io.dart';
 import 'package:data_app2/style.dart';
 import 'package:data_app2/widgets/schema_display_card.dart';
 import 'package:data_app2/widgets/two_columns.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ImportAnyScreen extends StatelessWidget {

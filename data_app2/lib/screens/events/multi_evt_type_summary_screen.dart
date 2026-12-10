@@ -6,7 +6,7 @@ import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/fmt.dart';
 import 'package:data_app2/util/process_state.dart';
 import 'package:data_app2/view_models/multi_evt_summary_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 

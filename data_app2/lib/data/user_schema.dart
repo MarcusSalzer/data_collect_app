@@ -2,6 +2,7 @@ import 'package:data_app2/contracts/data.dart';
 import 'package:data_app2/users_schema.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
+
 // ============ ENUMS ============
 
 class UserEnumRec implements Identifiable {
@@ -428,7 +429,7 @@ class BlobSchemaDraft implements Draft<BlobSchemaRec> {
   int get hashCode => Object.hash(name, fields);
   @override
   String toString() {
-    return "$name: $fields";
+    return "$name: $fields, evt:$evtLink";
   }
 }
 

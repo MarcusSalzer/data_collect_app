@@ -2,7 +2,7 @@ import 'package:data_app2/data/user_schema.dart';
 import 'package:data_app2/db_service.dart';
 import 'package:data_app2/view_models/user_table_edit_vm.dart';
 import 'package:data_app2/widgets/edit_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserTableEditScreen extends StatefulWidget {
   final UserTableRec? existing;

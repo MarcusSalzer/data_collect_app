@@ -3,7 +3,7 @@ import 'package:data_app2/location_manager.dart';
 import 'package:data_app2/repos/location_repo.dart';
 import 'package:data_app2/view_models/location_edit_vm.dart';
 import 'package:data_app2/widgets/edit_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LocationEditScreen extends StatefulWidget {
   const LocationEditScreen({super.key, this.existing, required this.repo, required this.manager});

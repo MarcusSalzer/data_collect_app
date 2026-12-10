@@ -6,7 +6,7 @@ import 'package:data_app2/data/evt_type.dart';
 import 'package:data_app2/util/event_stats_compute.dart';
 import 'package:data_app2/util/extensions.dart';
 import 'package:data_app2/util/stats.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Show overview of an event type.
 class EvtTypeOverviewVm extends ChangeNotifier {

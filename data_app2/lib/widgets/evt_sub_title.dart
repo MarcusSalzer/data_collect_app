@@ -1,7 +1,7 @@
 import 'package:data_app2/data/evt.dart';
 import 'package:data_app2/data/location.dart';
 import 'package:data_app2/util/fmt.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EvtSubTitle extends StatelessWidget {
   final EvtRec evt;

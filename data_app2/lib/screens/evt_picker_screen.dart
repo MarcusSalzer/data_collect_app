@@ -9,7 +9,7 @@ import 'package:data_app2/util/extensions.dart';
 import 'package:data_app2/util/fmt.dart';
 import 'package:data_app2/widgets/evt_blob_summary.dart';
 import 'package:data_app2/widgets/evt_sub_title.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// ViewModel for selecting an event.

@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:data_app2/data/location.dart';
 import 'package:data_app2/location_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 // ---- Projection helpers ----

@@ -9,6 +9,7 @@ import 'package:data_app2/data/user_schema.dart';
 import 'package:data_app2/db_service.dart';
 import 'package:data_app2/local_datetime.dart';
 import 'package:data_app2/util/colors.dart';
+import 'package:logging/logging.dart';
 
 /// Boring, non-specific test data
 class TestDummyData {
@@ -179,6 +180,10 @@ Future<void> fillDbWithDummyData(
     }
   }
   await db.userEnumValues.updateAll(evRecs);
+
+  // --- blob schemas ---
+  // --- blob values ---
+  Logger.root.warning("todo");
 
   // some final validation
   if (await db.evts.count() != nEvts) {

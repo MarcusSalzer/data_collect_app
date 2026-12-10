@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EventPieChart extends StatelessWidget {
   const EventPieChart({

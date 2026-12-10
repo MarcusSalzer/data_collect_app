@@ -7,7 +7,7 @@ import 'package:data_app2/plots.dart';
 import 'package:data_app2/screens/events/event_type_detail_screen.dart';
 import 'package:data_app2/widgets/evt_history_list.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class EvtTypeOverviewScreen extends StatelessWidget {

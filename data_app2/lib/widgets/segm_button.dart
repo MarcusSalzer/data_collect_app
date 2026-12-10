@@ -1,6 +1,6 @@
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/widgets/reusable_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Segmented button for selecting between a few options
 class GenericSegmButton<T> extends StatelessWidget {

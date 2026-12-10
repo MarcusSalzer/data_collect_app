@@ -5,7 +5,7 @@ import 'package:data_app2/data/summary_with_period_aggs.dart';
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/process_state.dart';
 import 'package:data_app2/util/summary_period_aggs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MultiEvtSummaryVM extends ChangeNotifier {
   final AppState _app;

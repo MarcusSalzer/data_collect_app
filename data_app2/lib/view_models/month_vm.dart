@@ -2,7 +2,7 @@ import 'package:data_app2/time_range_queries.dart';
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/extensions.dart';
 import 'package:data_app2/view_models/duration_summary_display_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Handle data for showing stats for a month
 class MonthVm extends DurationSummaryDisplayVm {

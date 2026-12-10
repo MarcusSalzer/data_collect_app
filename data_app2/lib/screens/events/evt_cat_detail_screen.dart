@@ -4,7 +4,7 @@ import 'package:data_app2/screens/events/cat_members_screen.dart';
 import 'package:data_app2/view_models/evt_cat_detail_vm.dart';
 import 'package:data_app2/widgets/color_defaults_palette.dart';
 import 'package:data_app2/widgets/edit_scaffold.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class EvtCatDetailScreen extends StatelessWidget {

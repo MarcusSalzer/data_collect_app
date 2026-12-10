@@ -3,7 +3,7 @@ import 'package:data_app2/contracts/edit_vm.dart';
 import 'package:data_app2/util.dart';
 import 'package:data_app2/widgets/confirm_dialog.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _EditAppBar extends StatelessWidget implements PreferredSizeWidget {
   const _EditAppBar({

@@ -1,6 +1,6 @@
 import 'package:data_app2/util/fmt.dart';
 import 'package:data_app2/io.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ImportSummaryDialog extends StatelessWidget {
   final EvtImportSummary summary;

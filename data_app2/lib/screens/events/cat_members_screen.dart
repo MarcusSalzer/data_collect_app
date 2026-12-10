@@ -5,7 +5,7 @@ import 'package:data_app2/data/app_prefs.dart';
 import 'package:data_app2/data/evt_cat.dart';
 import 'package:data_app2/data/evt_type.dart';
 import 'package:data_app2/view_models/cat_members_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class _CatMemberslist extends StatelessWidget {

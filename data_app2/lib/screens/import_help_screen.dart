@@ -1,6 +1,6 @@
 import 'package:data_app2/csv/builtin_schemas.dart';
 import 'package:data_app2/widgets/schema_display_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SchemaInfoScreen extends StatelessWidget {
   const SchemaInfoScreen({super.key});

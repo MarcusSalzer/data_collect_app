@@ -10,7 +10,7 @@ import 'package:data_app2/local_datetime.dart';
 import 'package:data_app2/widgets/edit_scaffold.dart';
 import 'package:data_app2/widgets/generic_autocomplete.dart';
 import 'package:data_app2/widgets/two_columns.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class EvtDetailScreen extends StatelessWidget {

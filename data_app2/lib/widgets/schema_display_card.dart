@@ -1,5 +1,5 @@
 import 'package:data_app2/csv/csv_schema.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SchemaDisplayCard extends StatelessWidget {
   const SchemaDisplayCard(this.name, this.schema, {super.key});

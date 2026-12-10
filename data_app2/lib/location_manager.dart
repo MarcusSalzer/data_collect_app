@@ -1,5 +1,5 @@
 import 'package:data_app2/data/location.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Caches [Location] records for fast id/name-based lookup.
 /// Intended to be held at app root and accessed globally.

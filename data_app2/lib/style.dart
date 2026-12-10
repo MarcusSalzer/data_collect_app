@@ -1,7 +1,7 @@
 // Default style for app??
 
 import 'package:data_app2/util/extensions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const filePathText = TextStyle(fontFamily: "monospace");
 

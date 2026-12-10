@@ -4,7 +4,7 @@ import 'package:data_app2/db_service.dart';
 import 'package:data_app2/screens/blob_edit_screen.dart';
 import 'package:data_app2/screens/blob_schema_edit_screen.dart';
 import 'package:data_app2/view_models/blob_schema_show_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class _BlobDataList extends StatelessWidget {

@@ -14,7 +14,7 @@ import 'package:data_app2/screens/user_enum_screen.dart';
 import 'package:data_app2/util.dart';
 import 'package:data_app2/view_models/today_summary_vm.dart';
 import 'package:data_app2/widgets/today_summary_display.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {

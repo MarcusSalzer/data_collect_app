@@ -9,7 +9,6 @@ import 'package:data_app2/csv/evt_csv.dart';
 import 'package:data_app2/csv/evt_type_csv.dart';
 import 'package:data_app2/csv/infer_role.dart';
 import 'package:data_app2/csv/location_csv.dart';
-import 'package:data_app2/data/app_prefs.dart';
 import 'package:data_app2/data/evt.dart';
 import 'package:data_app2/util/enums.dart';
 import 'package:path/path.dart' as p;

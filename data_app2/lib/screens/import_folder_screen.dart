@@ -6,7 +6,7 @@ import 'package:data_app2/style.dart';
 import 'package:data_app2/util/enums.dart';
 import 'package:data_app2/util/fmt.dart';
 import 'package:data_app2/view_models/import_folder_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// Screen for the full workflow of importing a folder
