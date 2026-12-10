@@ -139,10 +139,13 @@ class DataQuery:
 
         return cls(inputs, parts)
 
-    def exectute_step(self, p: QueryStep, variables: PipelineInput):
+    def execute_step(self, p: QueryStep, variables: PipelineInput):
         if isinstance(p, QTable):
+            # select a table as active
             self.active_key = p.table
+
         elif isinstance(p, QFilter):
+            # filter the active table
             variables[self.active_key] = variables[self.active_key].filter(p.to_expr())
         else:
             raise TypeError(f"Unexpected step {p}")
@@ -153,6 +156,6 @@ class DataQuery:
         variables: PipelineInput = self.inputs.copy()
 
         for p in self.parts:
-            self.exectute_step(p, variables)
+            self.execute_step(p, variables)
 
         return variables[self.active_key]
