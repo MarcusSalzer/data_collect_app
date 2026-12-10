@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:data_app2/app_state.dart';
 import 'package:data_app2/data/app_prefs.dart';
+import 'package:data_app2/data/user_schema.dart';
 import 'package:data_app2/export_service.dart';
 import 'package:data_app2/importv2.dart';
 import 'package:data_app2/raw_data_import_manager.dart';
@@ -101,6 +102,33 @@ void main() {
     final idsAfter = await getAllRepoIds(app.db);
 
     expect(idsAfter, idsBefore);
+  });
+
+  test("blobSchemas only", () async {
+    final drafts = [
+      BlobSchemaDraft(
+        "person",
+        fields: {
+          "name": BlobFieldSpec(DText(), nullable: false),
+          "age": BlobFieldSpec(DInt(), nullable: true),
+        },
+      ),
+      BlobSchemaDraft(
+        "food",
+        fields: {
+          "recipe": BlobFieldSpec(DText(), nullable: false),
+        },
+        evtLink: EvtLinkSpec.allTypes(),
+      ),
+    ];
+    app.db.blobSchemas.createAll(drafts);
+
+    final folder = await export(app);
+    final res = await import(app, folder);
+
+    expect(res.counts[ImportFileRole.blobSchemas], 2);
+
+    expect((await app.db.blobSchemas.all()).map((r) => r.toDraft()).toSet(), drafts.toSet());
   });
 
   test("full dummy data", () async {
