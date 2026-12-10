@@ -2,7 +2,6 @@
 /data/
 experiments/aux_data/
 experiments/tmp_data/
-data_config.toml
 
 # Generated folders
 ios/
@@ -58,7 +57,3 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-
-
-# FOR NOW
-hello_dx/

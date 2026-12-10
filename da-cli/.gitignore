@@ -1,0 +1,3 @@
+/cfg*.toml
+*.egg-info
+.*_cache
