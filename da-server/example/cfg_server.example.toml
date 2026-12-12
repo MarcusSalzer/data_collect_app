@@ -1,6 +1,6 @@
 
 # Server is allowed to read from subdirectories of this
-data_root = "~/Documents/my_data_folder"
+data_dir = "~/Documents/my_data_folder"
 # Server will look for these
 data_globs = ["*.ndjson", "*.json", "*.csv"]
 password = "1234"

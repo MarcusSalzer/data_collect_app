@@ -11,23 +11,26 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from polars import DataFrame, col
 from polars.exceptions import ComputeError
 
+from da_server.data_repository import DataRepository
 from da_server.datamodels.app_config import AppConfig
 from da_server.datamodels.app_state import AppState
 from da_server.datamodels.calendar import CalDaySummary
 from da_server.datamodels.data_variant import DataVariant
 from da_server.io.load import (
-    load_dataframe,
     load_jinja,
 )
+from da_server.pipeline.dummy import SystemOverview
+from da_server.pipeline.views import PipelineViews
 from da_server.plotting.pygal_plot import events_per_month, simple_pie
 from da_server.response_util import preview_dataframe
 
 TEMPLATE_DIR = Path("templates")
-
+PIPELINE_VIEWS = PipelineViews.load("templates/pipeline_view")
 
 # CONSTANT STATE
 app = FastAPI()
-state = AppState(AppConfig.load())
+config = AppConfig.load()
+state = AppState(config, DataRepository(config.get_file_registry()))
 
 
 def _load():
@@ -35,22 +38,6 @@ def _load():
 
 
 _load()
-
-
-def _load_dataframe_safe(path: Path | None, variant: DataVariant) -> DataFrame:
-    if path is None:
-        raise HTTPException(404, "No file")
-    if not path.exists():
-        raise HTTPException(404, "File not found")
-
-    try:
-        df = load_dataframe(path, variant)
-    except ComputeError as err:
-        raise HTTPException(500, f"Cannot load file: {path}: {err}") from err
-
-    if df is None:
-        raise HTTPException(500, f"Cannot load file: {path}")
-    return df
 
 
 @app.get("/reload")
@@ -69,7 +56,8 @@ def welcome() -> str:
     return templ_welcome.render(
         hostname=hostname,
         cfg_str=str(state.config),
-        data_dir=state.config.data_dir,
+        data_dir=state.config.data_root,
+        sys_overview=PIPELINE_VIEWS.render(SystemOverview(state.data)()),
     )
 
 
@@ -82,9 +70,8 @@ def read_item(item_id: int, q: str | None = None):
 def locations_index() -> str:
     """Show index of locations."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
-    variant = DataVariant.LOCATION
 
-    df = _load_dataframe_safe(state.data_dir_info.get_datafile(variant), variant)
+    df = state.data.load_locations()
     return templ_df_overview.render(
         **preview_dataframe(df),
         title="Locations",
@@ -95,8 +82,7 @@ def locations_index() -> str:
 def events_index() -> str:
     """Show index of events."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
-    variant = DataVariant.EVT
-    df = _load_dataframe_safe(state.data_dir_info.get_datafile(variant), variant)
+    df = state.data.load_evts()
 
     per_month = (
         df.sort("start_utc")
@@ -117,14 +103,10 @@ def events_index() -> str:
 def eventtypes_index() -> str:
     """Show index of events."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
-    variant = DataVariant.EVTTYPE
 
-    df_evt = _load_dataframe_safe(
-        state.data_dir_info.get_datafile(DataVariant.EVT),
-        DataVariant.EVT,
-    )
+    df_evt = state.data.load_evts()
+    df_types = state.data.load_evttypes()
 
-    df_types = _load_dataframe_safe(state.data_dir_info.get_datafile(variant), variant)
     name_idx = dict(df_types.select("id", "name").iter_rows())
 
     top_k = 7
@@ -146,10 +128,8 @@ def eventtypes_index() -> str:
 @app.get("/event-type/{typ}", response_class=HTMLResponse)
 def eventtype_show(typ: str) -> str:
     """Show data for a single event type."""
-    df_types = _load_dataframe_safe(
-        state.data_dir_info.get_datafile(DataVariant.EVTTYPE),
-        DataVariant.EVTTYPE,
-    )
+    df_types = state.data.load_evttypes()
+
     name_idx = dict(df_types.select("id", "name").iter_rows())
 
     idx_to_name = {v: k for k, v in name_idx.items()}
@@ -159,10 +139,7 @@ def eventtype_show(typ: str) -> str:
         raise HTTPException(404, "unknown event type")
 
     # load and filter events
-    df_evts = _load_dataframe_safe(
-        state.data_dir_info.get_datafile(DataVariant.EVT),
-        DataVariant.EVT,
-    ).filter(col("type_id") == type_idx)
+    df_evts = state.data.load_evts().filter(col("type_id") == type_idx)
 
     templ = load_jinja(TEMPLATE_DIR / "event_type.jinja.html")
 
@@ -185,8 +162,7 @@ def eventtype_show(typ: str) -> str:
 def eventcats_index() -> str:
     """Show index of events."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
-    variant = DataVariant.EVTCAT
-    df = _load_dataframe_safe(state.data_dir_info.get_datafile(variant), variant)
+    df = state.data.load_evtcats()
 
     return templ_df_overview.render(
         **preview_dataframe(df),
@@ -198,8 +174,7 @@ def eventcats_index() -> str:
 def enums_index() -> str:
     """Show index of events."""
     templ_df_overview = load_jinja(TEMPLATE_DIR / "dataframe_overview.jinja.html")
-    variant = DataVariant.ENUM
-    df = _load_dataframe_safe(state.data_dir_info.get_datafile(variant), variant)
+    df = state.data.load_enumns_df()
 
     return templ_df_overview.render(
         **preview_dataframe(df),

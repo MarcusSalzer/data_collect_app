@@ -1,7 +1,7 @@
 """Build a query that filters/aggregates/compares/visualizes data in memory."""
 
 import re
-from abc import ABC, abstractmethod
+from abc import ABC
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -16,16 +16,16 @@ Value = int | float | str | timedelta | datetime | None
 PipelineInput = dict[str, DataFrame]
 
 # What can step return?
-StepResult = DataFrame
+QueryResult = DataFrame | str
 
 
 # Factories for filtering expressions
 FILTER_EXPRS: dict[str, Callable[[str, Value], Expr]] = {
+    "<": lambda c, v: col(c) < v,
+    ">": lambda c, v: col(c) > v,
     "==": lambda c, v: col(c) == v,
     "!=": lambda c, v: col(c) != v,
-    "<": lambda c, v: col(c) < v,
     "<=": lambda c, v: col(c) <= v,
-    ">": lambda c, v: col(c) > v,
     ">=": lambda c, v: col(c) >= v,
 }
 
@@ -105,9 +105,6 @@ class QFilter(QueryStep):
     def to_expr(self) -> Expr:
         """Make a polars expression."""
         expr = FILTER_EXPRS[self.op](self.column, self.value)
-        if expr is None:
-            msg = f"operator `{self.op}` is not supported"
-            raise ValueError(msg)
 
         return expr
 
@@ -126,16 +123,24 @@ class DataQuery:
 
     active_key: str = field(default="", init=False)
 
+    def __str__(self) -> str:
+        return f"DataQuery({self.parts})"
+
     @classmethod
     def parse(cls, inputs: PipelineInput, script: str) -> "DataQuery":
         """Parse a string that represents the query."""
+
+        script = script.strip()
+        if not script:
+            return cls(inputs, [])
+
         parts = [
             QueryStep.parse_subclass(s.strip(), set(inputs.keys()))
             for s in script.split("|")
         ]
-
-        if not isinstance(parts[0], QTable):
-            raise TypeError("First step must select a table")
+        #
+        #         if not isinstance(parts[0], QTable):
+        #             raise TypeError("First step must select a table")
 
         return cls(inputs, parts)
 
@@ -150,8 +155,13 @@ class DataQuery:
         else:
             raise TypeError(f"Unexpected step {p}")
 
-    def execute(self) -> DataFrame:
+    def execute(self) -> QueryResult:
         """Figure it out."""
+
+        # if no query
+        if not self.parts:
+            return f"inputs? {' '.join(self.inputs.keys())}"
+
         # store intermediate results (shallow copy)
         variables: PipelineInput = self.inputs.copy()
 

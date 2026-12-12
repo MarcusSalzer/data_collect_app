@@ -4,6 +4,7 @@ from cmd import Cmd
 
 from polars.exceptions import ComputeError
 
+from da_server.data_process.df_schema_convert import evts_df_raw_to_human
 from da_server.data_query import DataQuery
 from da_server.datamodels.app_config import AppConfig
 from da_server.datamodels.folder_info import FolderInfo
@@ -22,9 +23,12 @@ class ReplAppShell(Cmd):
         self.config = config
         self.data_dir = data_dir
 
+        raw_evts = load_evts_df(
+            data_dir.path / "events_all.csv", max_count=self.config.max_items
+        )
         self.data = {
-            "evts": load_evts_df(
-                data_dir.path / "events_all.csv", max_count=self.config.max_items
+            "evts": evts_df_raw_to_human(
+                raw_evts,
             )
         }
 

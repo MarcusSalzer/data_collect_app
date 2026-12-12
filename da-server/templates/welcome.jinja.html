@@ -55,19 +55,12 @@
     <ul>
         <li><a href="/enums">Enums</a></li>
     </ul>
-    <h3>Files</h3>
-    <ul>
-
-        {%for f in data_dir.files %}
-        <li>
-            {{f}}
-        </li>
-        {%endfor%}
-    </ul>
     {%else%}
     None selected
     {%endif%}
 
+    <h2>System</h2>
+    {{sys_overview}}
 
 </body>
 
