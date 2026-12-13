@@ -1,2 +1,2 @@
 [lint]
-select = ["F", "UP", "B", "NPY"]
+select = ["F", "UP", "B", "NPY", "SIM"]

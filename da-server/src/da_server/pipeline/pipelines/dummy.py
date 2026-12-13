@@ -32,7 +32,7 @@ class SystemOverview(Pipeline[JsonResult]):
 
 @final
 class DataOverview(Pipeline[JsonResult]):
-    """Shows some info about the system."""
+    """Shows some info about the available data."""
 
     def _run(self) -> JsonResult:
         evts = self._data.load_evts()

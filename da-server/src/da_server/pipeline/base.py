@@ -38,7 +38,7 @@ class ComputeMetadata:
 
 
 @attrs.define
-class PipelineResult[T](ABC):
+class Result[T](ABC):
     """Some sort of data to present."""
 
     # The results
@@ -48,11 +48,8 @@ class PipelineResult[T](ABC):
     description: str | None = None
 
 
-@attrs.define
-class TabularResult(PipelineResult[DataFrame]):
+class TabularResult(Result[DataFrame]):
     """Result in a dataframe."""
-
-    data: DataFrame
 
     @property
     def shape(self) -> tuple[int, int]:
@@ -60,29 +57,20 @@ class TabularResult(PipelineResult[DataFrame]):
         return self.data.shape
 
 
-@attrs.define
-class JsonResult(PipelineResult[dict[str, object]]):
+class JsonResult(Result[dict[str, object]]):
     """Result in a JSON-friendly dict."""
 
-    data: dict[str, object]
 
-
-@attrs.define
-class SvgResult(PipelineResult[str]):
+class SvgResult(Result[str]):
     """Rendered SVG as text."""
 
-    data: str
 
-
-@attrs.define
-class NumpyResult(PipelineResult[np.ndarray]):
+class NumpyResult(Result[np.ndarray]):
     """Result in a JSON-friendly dict."""
 
-    data: np.ndarray
-
 
 @attrs.define
-class PipelineExecution[R: PipelineResult]:
+class PipelineExecution[R: Result]:
     """Contains both the result and metadata."""
 
     result: R
@@ -90,7 +78,7 @@ class PipelineExecution[R: PipelineResult]:
     source: "Pipeline"
 
 
-class Pipeline[R: PipelineResult](ABC):
+class Pipeline[R: Result](ABC):
     """Does some sort of processing and produces some sort of result."""
 
     def __init__(self, data: DataRepository) -> None:
