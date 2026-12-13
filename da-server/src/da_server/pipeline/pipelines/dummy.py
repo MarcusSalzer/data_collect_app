@@ -14,7 +14,10 @@ class SystemOverview(Pipeline[JsonResult]):
         host = socket.gethostname()
 
         uptime = subprocess.run(
-            ["uptime", "-p"], check=True, text=True, capture_output=True
+            ["/usr/bin/uptime", "-p"],
+            check=True,
+            text=True,
+            capture_output=True,
         ).stdout.strip()
 
         return JsonResult(

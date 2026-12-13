@@ -4,6 +4,8 @@ import pygal
 from polars import DataFrame, col
 from pygal.style import DarkStyle
 
+from da_server.datamodels.numpy_aliases import NpFloat2d
+
 
 def dummy_pygal() -> str:
     """Make dummy plot."""
@@ -51,5 +53,19 @@ def simple_pie(counts: dict[str, int]) -> str:
         width=500,
     )
     for k, v in counts.items():
+        chart.add(k, v)
+    return chart.render(is_unicode=True)
+
+
+def simple_scatter(points: dict[str, NpFloat2d], *, show_legend: bool = True) -> str:
+    """Make a simple scatter chart."""
+    chart = pygal.XY(
+        style=DarkStyle(),
+        height=200,
+        width=500,
+        stroke=False,
+        show_legend=show_legend,
+    )
+    for k, v in points.items():
         chart.add(k, v)
     return chart.render(is_unicode=True)

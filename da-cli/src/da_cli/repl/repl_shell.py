@@ -1,36 +1,26 @@
 import random
 import string
 from cmd import Cmd
-
-from polars.exceptions import ComputeError
+from typing import final
 
 from da_server.data_process.df_schema_convert import evts_df_raw_to_human
 from da_server.data_query import DataQuery
 from da_server.datamodels.app_config import AppConfig
-from da_server.datamodels.folder_info import FolderInfo
-from da_server.io.load import load_evts_df
-from da_server.repl.repl_util import complete_options
+from da_server.datamodels.app_state import AppState
+from polars.exceptions import ComputeError
 
 
+@final
 class ReplAppShell(Cmd):
     """A simple REPL for looking at the data."""
 
     intro = "Welcome to data-app REPL. Type help to list commands.\n"
     prompt = "data is cool> "
 
-    def __init__(self, config: AppConfig, data_dir: FolderInfo) -> None:
+    def __init__(self, config: AppConfig, state: AppState) -> None:
         super().__init__(completekey="tab", stdin=None, stdout=None)
         self.config = config
-        self.data_dir = data_dir
-
-        raw_evts = load_evts_df(
-            data_dir.path / "events_all.csv", max_count=self.config.max_items
-        )
-        self.data = {
-            "evts": evts_df_raw_to_human(
-                raw_evts,
-            )
-        }
+        self.state = state
 
     def do_exit(self, arg) -> bool:
         """Exit the shell"""
@@ -77,7 +67,10 @@ class ReplAppShell(Cmd):
         """Query. Usage: ..."""
 
         try:
-            q = DataQuery.parse(self.data, arg)
+            q = DataQuery.parse(
+                {"evts": evts_df_raw_to_human(self.state.data.load_evts())},
+                arg,
+            )
             print(q)
             res = q.execute()
             print(res)

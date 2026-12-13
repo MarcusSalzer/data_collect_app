@@ -37,7 +37,7 @@ class DataRepository:
         if max_count is not None:
             warnings.warn("max_evts is set", stacklevel=5)
         return pl.read_csv(
-            self.files.events, schema=pl_schemas.SCHEMA_EVTS, n_rows=max_count
+            self.files.events, schema=pl_schemas.SCHEMA_EVTS, n_rows=max_count,
         )
 
     def load_evttypes(self) -> pl.DataFrame:

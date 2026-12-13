@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from datetime import UTC, datetime, timedelta
 
 import attrs
+import numpy as np
 from polars import DataFrame
 
 from da_server.data_repository import DataRepository
@@ -17,10 +18,22 @@ class ComputeMetadata:
 
     @property
     def duration(self) -> timedelta:
+        """How long time the computation did take."""
         return self.compute_end - self.compute_start
 
     @property
+    def duration_str(self) -> str:
+        """Formatted string."""
+        sec = self.duration.total_seconds()
+
+        if sec <= 1:
+            return f"{sec:.3f}s"
+
+        return f"{sec:.0f}s"
+
+    @property
     def age(self) -> timedelta:
+        """How long ago was the computation started."""
         return datetime.now(UTC) - self.compute_start
 
 
@@ -28,11 +41,11 @@ class ComputeMetadata:
 class PipelineResult[T](ABC):
     """Some sort of data to present."""
 
-    # More metadata
-    title: str
-    description: str | None
     # The results
     data: T
+    # More metadata
+    title: str
+    description: str | None = None
 
 
 @attrs.define
@@ -43,6 +56,7 @@ class TabularResult(PipelineResult[DataFrame]):
 
     @property
     def shape(self) -> tuple[int, int]:
+        """Simply the shape of the dataframe."""
         return self.data.shape
 
 
@@ -61,11 +75,19 @@ class SvgResult(PipelineResult[str]):
 
 
 @attrs.define
+class NumpyResult(PipelineResult[np.ndarray]):
+    """Result in a JSON-friendly dict."""
+
+    data: np.ndarray
+
+
+@attrs.define
 class PipelineExecution[R: PipelineResult]:
-    """Contains both the result and metadata"""
+    """Contains both the result and metadata."""
 
     result: R
     meta: ComputeMetadata
+    source: "Pipeline"
 
 
 class Pipeline[R: PipelineResult](ABC):
@@ -77,13 +99,16 @@ class Pipeline[R: PipelineResult](ABC):
 
     def __call__(self) -> PipelineExecution[R]:
         """Wrap the run."""
-
         t0 = datetime.now(UTC)
         output = self._run()
         t1 = datetime.now(UTC)
 
-        return PipelineExecution(result=output, meta=ComputeMetadata(t0, t1))
+        return PipelineExecution(
+            result=output,
+            meta=ComputeMetadata(t0, t1),
+            source=self,
+        )
 
     @abstractmethod
     def _run(self) -> R:
-        """Run the pipeline"""
+        """Run the pipeline."""

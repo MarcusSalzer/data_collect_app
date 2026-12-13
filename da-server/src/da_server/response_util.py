@@ -1,3 +1,5 @@
+"""Helpers for preparing HTTP responses."""
+
 from typing import Any
 
 from polars import DataFrame

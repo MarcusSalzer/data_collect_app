@@ -1,12 +1,10 @@
-import sys
 from datetime import datetime, timedelta
 
-sys.path.append(".")
-from src.evt_seq import util as evt_seq
+from da_server.data_process.evt_seq import extract_sequences
 
 
 def test_empty() -> None:
-    seqs = evt_seq.extract_sequences([], verbose=False)
+    seqs = extract_sequences([])
     assert seqs == []
 
 
@@ -21,12 +19,11 @@ def test_simple_uniform() -> None:
         ts = t + k * (L + g)  # start to start
         rows.append((chr(97 + k), ts, ts + L))
 
-    seqs = evt_seq.extract_sequences(rows, max_gap=timedelta(minutes=1), verbose=False)
+    seqs = extract_sequences(rows, max_gap=timedelta(minutes=1))
     assert seqs == [[chr(97 + k)] for k in range(N)], "should get N of length 1"
-    seqs = evt_seq.extract_sequences(
-        rows, max_gap=timedelta(minutes=1), min_len=2, verbose=False
-    )
+
+    seqs = extract_sequences(rows, max_gap=timedelta(minutes=1), min_len=2)
     assert seqs == [], "should get nothing when min length"
 
-    seqs = evt_seq.extract_sequences(rows, max_gap=timedelta(minutes=3), verbose=False)
+    seqs = extract_sequences(rows, max_gap=timedelta(minutes=3))
     assert seqs == [[chr(97 + k) for k in range(N)]], "should get 1 of length N"

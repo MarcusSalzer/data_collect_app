@@ -2,7 +2,7 @@ import logging
 
 
 def init_file_logger(
-    logger_name: str | None, file_name: str, level: int | str | None = None
+    logger_name: str | None, file_name: str, level: int | str | None = None,
 ) -> logging.Logger:
     """Create a logger and set the file handler."""
     logger = logging.getLogger(logger_name)

@@ -1,1 +1,1 @@
-"""Allow automatically executing pipelines based on time or triggering event"""
+"""Allow automatically executing pipelines based on time or triggering event."""

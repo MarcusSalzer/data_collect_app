@@ -37,8 +37,9 @@ class AppConfig:
     max_items: int | None = None
 
     def get_file_registry(self) -> FileRegistry:
+        """Make a file registry of the configured paths."""
         return FileRegistry(
-            **{k: self.data_root / v for k, v in self.data_files_relative.items()}
+            **{k: self.data_root / v for k, v in self.data_files_relative.items()},
         )
 
     @classmethod

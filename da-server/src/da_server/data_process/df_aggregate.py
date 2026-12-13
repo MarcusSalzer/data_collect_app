@@ -13,6 +13,7 @@ from da_server.data_process.polars_util import require_cols
 def agg_duration_per_day(
     df: pl.DataFrame,
     k_top: int = 3,
+    type_names: dict[int, str] | None = None,
 ) -> pl.DataFrame:
     """Aggregate events by grouping by date and iterating ().
 
@@ -27,7 +28,7 @@ def agg_duration_per_day(
     # drop missing durations
     df = df.drop_nulls("duration")
 
-    evt_types = df["type_id"].unique().sort().to_list()
+    type_ids = df["type_id"].unique().sort().to_list()
     per_day = (
         df.group_by("date")
         .agg("type_id", pl.col("duration").dt.total_seconds())
@@ -39,7 +40,7 @@ def agg_duration_per_day(
 
     # do each day
     for d, types, durs in per_day.iter_rows():
-        sums = dict.fromkeys(evt_types, 0)
+        sums = dict.fromkeys(type_ids, 0)
         # all events this day
         for ty, du in zip(types, durs, strict=True):
             sums[ty] += du
@@ -47,7 +48,10 @@ def agg_duration_per_day(
         daily_sums.append([d, *list(sums.values())])
         topks.append(sorted(sums.keys(), key=lambda k: -sums[k])[:k_top])
 
-    colnames = [f"{ti:06d}" for ti in evt_types]
+    if type_names:
+        colnames = [type_names[ti] for ti in type_ids]
+    else:
+        colnames = [f"{ti:06d}" for ti in type_ids]
 
     df_agg = pl.DataFrame(daily_sums, schema=["date", *colnames], orient="row")
 
@@ -58,7 +62,7 @@ def agg_duration_per_day(
 def agg_periodic_sum(
     def_per_date: pl.DataFrame,
     cols: Sequence[str],
-    period: timedelta | Literal["1d"] = "1d",
+    period: timedelta | Literal["1d", "1w", "1mo"] = "1d",
     index_col: str = "date",
 ) -> pl.DataFrame:
     """Aggregate sums of durations in `cols`."""
@@ -66,7 +70,7 @@ def agg_periodic_sum(
     return def_per_date.group_by_dynamic(
         index_col,
         every=period,
-        start_by="monday",
+        start_by="window",
     ).agg(pl.col(c).sum() for c in cols)
 
 

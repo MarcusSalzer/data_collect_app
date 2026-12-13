@@ -8,18 +8,16 @@ from pathlib import Path
 import polars as pl
 from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import HTMLResponse, RedirectResponse
-from polars import DataFrame, col
-from polars.exceptions import ComputeError
+from polars import col
 
 from da_server.data_repository import DataRepository
 from da_server.datamodels.app_config import AppConfig
 from da_server.datamodels.app_state import AppState
 from da_server.datamodels.calendar import CalDaySummary
-from da_server.datamodels.data_variant import DataVariant
 from da_server.io.load import (
     load_jinja,
 )
-from da_server.pipeline.dummy import SystemOverview
+from da_server.pipeline.pipelines.dummy import SystemOverview
 from da_server.pipeline.views import PipelineViews
 from da_server.plotting.pygal_plot import events_per_month, simple_pie
 from da_server.response_util import preview_dataframe

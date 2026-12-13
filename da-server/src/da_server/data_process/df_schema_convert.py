@@ -5,7 +5,7 @@ from da_server.datamodels.pl_schemas import SCHEMA_EVTS, SCHEMA_EVTS_HUMAN
 
 
 def evts_df_raw_to_human(
-    df: DataFrame, type_names: dict[int, str], location_names: dict[int, str]
+    df: DataFrame, type_names: dict[int, str], location_names: dict[int, str],
 ) -> DataFrame:
     """Validate that we have raw event data, and convert to human readable."""
     # TODO Replace map_elements with a df.join()

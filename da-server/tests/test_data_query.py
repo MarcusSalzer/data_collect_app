@@ -17,20 +17,23 @@ def dummydata() -> dict[str, DataFrame]:
 
 
 def test_noop(dummydata: dict[str, DataFrame]) -> None:
-    q = DataQuery.parse("people")
+    q = DataQuery.parse(dummydata, "people")
 
-    res = q.execute(dummydata)
+    res = q.execute()
+
+    assert isinstance(res, DataFrame)
 
     assert res.equals(dummydata["people"])
 
 
 def test_filter_simple(dummydata: dict[str, DataFrame]) -> None:
-    q = DataQuery.parse("people | age<20")
+    q = DataQuery.parse(dummydata, "people | age<20")
     expected = dummydata["people"].filter(col("age") < 20)
 
     assert len(q.parts) == 2
     print(q.parts)
-    res = q.execute(dummydata)
+    res = q.execute()
+    assert isinstance(res, DataFrame)
 
     assert len(res) == len(expected)
     assert res.equals(expected)

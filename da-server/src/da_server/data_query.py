@@ -1,7 +1,6 @@
 """Build a query that filters/aggregates/compares/visualizes data in memory."""
 
 import re
-from abc import ABC
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -32,14 +31,13 @@ FILTER_EXPRS: dict[str, Callable[[str, Value], Expr]] = {
 # === regex patterns ===
 RE_FILTER = re.compile(
     r"^\s*(\w+)\s*"
-    + rf"({'|'.join(re.escape(k) for k in FILTER_EXPRS)})"
-    + r"\s*([\w\.]+)\s*$"
+    rf"({'|'.join(re.escape(k) for k in FILTER_EXPRS)})"
+    r"\s*([\w\.]+)\s*$",
 )
 
 
 def parse_value(s: str) -> Value:
     """Try parsing as each option."""
-
     if s == "null":
         return None
 
@@ -51,13 +49,12 @@ def parse_value(s: str) -> Value:
     return s
 
 
-class QueryStep(ABC):
+class QueryStep:
     """Some stage in a query."""
 
     @staticmethod
     def parse_subclass(s: str, input_names: set[str]) -> "QueryStep":
         """Make an appropriate subclass."""
-
         s = s.strip()
         if s in input_names:
             return QTable.parse(s)
@@ -94,6 +91,7 @@ class QFilter(QueryStep):
 
     @classmethod
     def parse(cls, s: str) -> "QFilter":
+        """Parse a string (e.g. 'name==john') as a filter step."""
         m = RE_FILTER.match(s)
         if m is None:
             msg = f"Cannot parse '{s}' as a filter"
@@ -104,9 +102,7 @@ class QFilter(QueryStep):
 
     def to_expr(self) -> Expr:
         """Make a polars expression."""
-        expr = FILTER_EXPRS[self.op](self.column, self.value)
-
-        return expr
+        return FILTER_EXPRS[self.op](self.column, self.value)
 
 
 @dataclass
@@ -129,15 +125,11 @@ class DataQuery:
     @classmethod
     def parse(cls, inputs: PipelineInput, script: str) -> "DataQuery":
         """Parse a string that represents the query."""
-
         script = script.strip()
         if not script:
             return cls(inputs, [])
 
-        parts = [
-            QueryStep.parse_subclass(s.strip(), set(inputs.keys()))
-            for s in script.split("|")
-        ]
+        parts = [QueryStep.parse_subclass(s.strip(), set(inputs.keys())) for s in script.split("|")]
         #
         #         if not isinstance(parts[0], QTable):
         #             raise TypeError("First step must select a table")
@@ -157,7 +149,6 @@ class DataQuery:
 
     def execute(self) -> QueryResult:
         """Figure it out."""
-
         # if no query
         if not self.parts:
             return f"inputs? {' '.join(self.inputs.keys())}"

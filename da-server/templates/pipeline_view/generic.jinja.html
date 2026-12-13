@@ -2,6 +2,9 @@
 <div class="pipeline-execution">
     <strong>{{execution.result.title}}</strong>
     <p>{{execution.result.description}}</p>
+
+
     <pre>{{execution.result.data}}</pre>
-    <pre>{{execution.meta}}</pre>
+    <p class="pipeline-meta">{{execution.meta.compute_start.strftime('%Y-%m-%d %H:%MZ')}}
+        ({{execution.meta.duration_str}})</p>
 </div>
